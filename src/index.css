@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+* {
+    transition: all 0.3s ease;
+}
+
+span {
+    display: none;
+
+}
+
+button:hover {
+    span {
+        display: block;
+
+    }
+}
