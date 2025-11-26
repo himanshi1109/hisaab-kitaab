@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Nav from './components/Nav';
-import Dashboard from './Dashboard';
-import Transaction from './Transaction';
+import Dashboard from './components/Dashboard';
+import Transaction from './components/Transaction';
 
 
 const App = () => {

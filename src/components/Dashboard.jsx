@@ -1,5 +1,5 @@
 import React from 'react'
-import Model from './components/model';
+import Model from './Model';
 import Transaction from './Transaction';
 
 const Dashboard = ({ showModel, handleModel , transactions , addTransaction , edit , update}) => {

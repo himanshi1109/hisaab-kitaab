@@ -1,5 +1,5 @@
 import React from 'react'
-import TransactionItems from './components/TransactionItems';
+import TransactionItems from './TransactionItems';
 
 
 const Transaction = ({transactions , removeTransaction , editTransaction}) => {
