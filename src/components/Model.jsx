@@ -6,9 +6,9 @@ const Model = ({ showModel, handleModel, addTransaction, edit, update }) => {
     const [amount, setAmount] = useState("")
 
     useEffect(() => {
-        if (edit ?.isEdit) {
-            setText(edit.transaction?.text ?? "")
-            setAmount(edit.transaction?.amount ?? "")
+        if (edit.isEdit) {
+            setText(edit.transaction.text)
+            setAmount(edit.transaction.amount)
         } else {
             setText("")
             setAmount("")

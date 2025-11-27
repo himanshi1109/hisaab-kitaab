@@ -83,7 +83,7 @@ const App = () => {
 
         <Dashboard showModel={showModel} handleModel={handleModel} transactions={transactions} addTransaction={addTransaction} edit={edit} update={update} />
 
-        <h3 className="text-xl font-semibold text-gray-800 mb-3">Recent Transactions :</h3>
+        <h3 className={showModel ? "text-xl font-semibold text-gray-800 md:mt-85 mb-3" : "text-xl font-semibold text-gray-800 mb-3"}>Recent Transactions :</h3>
 
         <Transaction transactions={transactions} removeTransaction={removeTransaction} editTransaction={editTransaction} />
 
