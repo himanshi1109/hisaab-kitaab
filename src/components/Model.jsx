@@ -17,12 +17,20 @@ const Model = ({ showModel, handleModel, addTransaction, edit, update }) => {
 
     const handleSave = (e) => {
         e.preventDefault()
+
         const numericAmount = Number(amount)
+        
         if (edit.isEdit) {
-            update({ id: edit.transaction.id, text, amount: numericAmount })
+            update({
+                id: edit.transaction.id,
+                text,
+                amount: numericAmount
+            })
         } else {
             addTransaction({
-                id: crypto.randomUUID(), text, amount: numericAmount
+                id: crypto.randomUUID(),
+                text,
+                amount: numericAmount
             })
         }
         setText("")
@@ -36,7 +44,7 @@ const Model = ({ showModel, handleModel, addTransaction, edit, update }) => {
         setAmount("")
         handleModel()
     }
-    
+
 
     return (
         <div className={showModel ? "duration-150 absolute h-full w-full md:h-[71vh]" : "hidden"}>
@@ -55,7 +63,7 @@ const Model = ({ showModel, handleModel, addTransaction, edit, update }) => {
                         className='border-2 bg-[#F4F5E6] w-full text-lg p-1 rounded-xl'
                     />
 
-                    <button type='submit' className='my-4 text-center w-full bg-[#6F866F] hover:bg-[#5A725A] active:bg-teal-100 active:text-black cursor-pointer p-2 rounded-xl'>Save Transaction</button>
+                    <button type='submit' className='my-4 mt-3 md:mt-11 text-center w-full bg-[#6F866F] hover:bg-[#5A725A] active:bg-teal-100 active:text-black cursor-pointer p-2 rounded-xl'>Save Transaction</button>
                     <button onClick={handleClose} type='button' className='text-center w-full bg-[#D6DEB4] hover:bg-[#C6D49D] active:bg-red-100 active:text-black cursor-pointer p-2 rounded-xl'>Close</button>
 
 

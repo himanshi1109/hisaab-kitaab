@@ -2,7 +2,7 @@ import React from 'react'
 import TransactionItems from './TransactionItems';
 
 
-const Transaction = ({transactions , removeTransaction , editTransaction}) => {
+const Transaction = ({transactions , editTransaction , showPopup , askDelete}) => {
 
   if(transactions.length === 0){
     return(
@@ -14,7 +14,7 @@ const Transaction = ({transactions , removeTransaction , editTransaction}) => {
 
     <ul>
       {
-        transactions.map(transaction => <TransactionItems key={transaction.id} transaction={transaction} removeTransaction={removeTransaction} editTransaction={editTransaction}/>)
+        transactions.map(transaction => <TransactionItems key={transaction.id} transaction={transaction} editTransaction={editTransaction} showPopup={showPopup} askDelete={askDelete}/>)
       }
     </ul>
 

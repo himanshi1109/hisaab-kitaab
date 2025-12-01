@@ -2,11 +2,14 @@ import React, { useState } from 'react'
 import Nav from './components/Nav';
 import Dashboard from './components/Dashboard';
 import Transaction from './components/Transaction';
+import Popup from './components/Popup';
 
 
 const App = () => {
 
   const [showModel, setShowModel] = useState(false)
+  const [showPopup, setShowPopup] = useState(false)
+  const [deleteId, setDeleteId] = useState(false)
 
 
   const handleModel = () => {
@@ -24,17 +27,50 @@ const App = () => {
   })
 
 
+
+  // SHOW POP-UP
+
+  const askDelete = (id) => {
+    setDeleteId(id)
+    setShowPopup(true)
+  }
+
+
+
+  // POP-UP NO
+
+  const cancel = () => {
+    setShowPopup(false)
+  }
+
+
+
+  // POP-UP YES
+
+  // const confirm = (id) => {
+  //   setTransactions(transactions.filter(transaction => transaction.id !== id))
+  //   setShowPopup(false)
+  // }
+
+  const confirm = () => {
+    setTransactions(prev => prev.filter(transaction => transaction.id !== deleteId));
+    setShowPopup(false);
+    setDeleteId(null);
+  };
+
+
+
   // REMOVE-TRANSACTION
 
-  const removeTransaction = (id) => {
-    //  setTransactions(transactions.filter(transaction => {
-    //   if(transaction.id!==id){
-    //     return transaction
-    //   }
-    //  }))
+  // const removeTransaction = (id) => {
+  //  setTransactions(transactions.filter(transaction => {
+  //   if(transaction.id!==id){
+  //     return transaction
+  //   }
+  //  }))
 
-    setTransactions(transactions.filter(transaction => transaction.id !== id))
-  }
+  // setTransactions(transactions.filter(transaction => transaction.id !== id))
+  // }
 
 
   // ADD-TRANSACTION
@@ -85,13 +121,16 @@ const App = () => {
 
         <h3 className={showModel ? "text-xl font-semibold text-gray-800 md:mt-85 mb-3" : "text-xl font-semibold text-gray-800 mb-3"}>Recent Transactions :</h3>
 
-        <Transaction transactions={transactions} removeTransaction={removeTransaction} editTransaction={editTransaction} />
+        <Transaction transactions={transactions} editTransaction={editTransaction} showPopup={showPopup} askDelete={askDelete} />
 
+        {showPopup && <Popup cancel={cancel} confirm={confirm}/>}
 
       </div>
     </div>
   )
 }
+
+
 
 export default App;
 
